@@ -5180,6 +5180,75 @@ document.addEventListener("DOMContentLoaded",function(){
   document.addEventListener("keydown",event=>{if(event.key==="Escape" && modal?.classList.contains("active"))closeStatus();});
 });
 </script>
+
+<style id="jos-live-email-otp-css-fix">
+/* LIVE PAGE FIX: this stylesheet is deliberately inside the MAIN document head. */
+#landing #loginCard #josOtpPanel[hidden]{display:none!important}
+#landing #loginCard #josOtpPanel:not([hidden]){
+  display:block!important; position:relative!important; width:100%!important; max-width:100%!important;
+  margin:18px 0 0!important; padding:26px 28px 22px!important; box-sizing:border-box!important;
+  border:1px solid #d7eceb!important; border-radius:22px!important;
+  background:linear-gradient(145deg,#f7fcff 0%,#effcf8 100%)!important;
+  box-shadow:0 18px 42px rgba(5,91,99,.12),inset 0 1px 0 #fff!important;
+  text-align:center!important; overflow:hidden!important; animation:josOtpLiveIn .42s cubic-bezier(.2,.8,.2,1) both!important;
+}
+#landing #loginCard #josOtpPanel:not([hidden]):before{
+  content:""!important; position:absolute!important; left:0!important; top:0!important; width:100%!important; height:5px!important;
+  background:linear-gradient(90deg,#087f8c,#13b7a6,#62c7a1)!important;
+}
+#landing #loginCard #josOtpPanel .jos-otp-icon{
+  display:grid!important; place-items:center!important; width:62px!important; height:62px!important;
+  margin:0 auto 15px!important; border-radius:20px!important; color:#fff!important;
+  background:linear-gradient(135deg,#075e70,#078f96 58%,#18b7a1)!important;
+  font-size:25px!important; box-shadow:0 12px 24px rgba(8,127,140,.24)!important;
+}
+#landing #loginCard #josOtpPanel h3{display:block!important;margin:0 0 8px!important;color:#153e48!important;font-size:clamp(21px,2.4vw,26px)!important;font-weight:900!important;line-height:1.25!important;}
+#landing #loginCard #josOtpPanel p{display:block!important;max-width:430px!important;margin:0 auto 22px!important;color:#617b83!important;font-size:13px!important;line-height:1.75!important;overflow-wrap:anywhere!important;}
+#landing #loginCard #josOtpForm{display:block!important;width:100%!important;margin:0!important;padding:0!important;border:0!important;background:transparent!important;}
+#landing #loginCard #josOtpForm label{display:block!important;width:100%!important;margin:0 0 9px!important;text-align:left!important;color:#294d55!important;font-size:12px!important;font-weight:850!important;letter-spacing:.35px!important;}
+#landing #loginCard #josOtpInput{
+  display:block!important;width:100%!important;height:64px!important;min-height:64px!important;box-sizing:border-box!important;
+  margin:0 0 16px!important;padding:0 16px!important;border:1.5px solid #c9e1e5!important;border-radius:15px!important;
+  outline:none!important;background:#fff!important;color:#087f8c!important;text-align:center!important;
+  font-family:inherit!important;font-size:29px!important;font-weight:900!important;letter-spacing:13px!important;
+  line-height:normal!important;box-shadow:inset 0 2px 5px rgba(20,75,85,.035)!important;
+  appearance:none!important;-webkit-appearance:none!important;
+}
+#landing #loginCard #josOtpInput::placeholder{color:#b5c9cd!important;opacity:1!important;letter-spacing:9px!important;}
+#landing #loginCard #josOtpInput:focus{border-color:#0ca99e!important;background:#fff!important;box-shadow:0 0 0 4px rgba(12,169,158,.13),0 8px 20px rgba(12,169,158,.07)!important;}
+#landing #loginCard #josOtpVerifyBtn{
+  display:flex!important;width:100%!important;min-height:58px!important;height:auto!important;align-items:center!important;justify-content:center!important;gap:12px!important;
+  margin:0!important;padding:14px 18px!important;border:0!important;border-radius:15px!important;
+  background:linear-gradient(105deg,#075f70 0%,#087f8c 48%,#13b5a4 100%)!important;color:#fff!important;
+  font-family:inherit!important;font-size:13px!important;font-weight:900!important;letter-spacing:.75px!important;
+  box-shadow:0 12px 24px rgba(8,127,140,.22)!important;cursor:pointer!important;
+  transition:transform .2s,box-shadow .2s,filter .2s!important;
+}
+#landing #loginCard #josOtpVerifyBtn:hover{transform:translateY(-2px)!important;filter:saturate(1.1)!important;box-shadow:0 16px 28px rgba(8,127,140,.27)!important;}
+#landing #loginCard #josOtpVerifyBtn:disabled,#landing #loginCard #josOtpResendBtn:disabled{opacity:.55!important;cursor:not-allowed!important;transform:none!important;}
+#landing #loginCard .jos-otp-actions{display:flex!important;align-items:center!important;justify-content:space-between!important;flex-wrap:wrap!important;gap:10px!important;margin:15px 0 12px!important;}
+#landing #loginCard .jos-otp-actions button{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:40px!important;
+  padding:9px 14px!important;border:1px solid #d7e9e8!important;border-radius:11px!important;
+  background:#fff!important;color:#087f83!important;font-family:inherit!important;font-size:11px!important;font-weight:850!important;
+  cursor:pointer!important;transition:background .2s,border-color .2s,transform .2s!important;
+}
+#landing #loginCard .jos-otp-actions button:hover{background:#eaf8f5!important;border-color:#9bd8cf!important;transform:translateY(-1px)!important;}
+#landing #loginCard #josOtpPanel small{display:block!important;margin-top:5px!important;color:#81979b!important;font-size:10px!important;line-height:1.7!important;}
+/* Hide the password-login intro while the OTP verification step is active. */
+@supports selector(#loginCard:has(#loginForm[hidden])){
+  #landing #loginCard:has(#loginForm[hidden]) .jos-login-intro{display:none!important;}
+}
+@keyframes josOtpLiveIn{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:600px){
+  #landing #loginCard #josOtpPanel:not([hidden]){padding:22px 17px 19px!important;border-radius:18px!important;}
+  #landing #loginCard #josOtpInput{height:58px!important;min-height:58px!important;font-size:25px!important;letter-spacing:10px!important;}
+  #landing #loginCard .jos-otp-actions{justify-content:center!important;}
+  #landing #loginCard .jos-otp-actions button{flex:1 1 125px!important;}
+}
+@media(prefers-reduced-motion:reduce){#landing #loginCard #josOtpPanel:not([hidden]){animation:none!important}#landing #loginCard #josOtpVerifyBtn,#landing #loginCard .jos-otp-actions button{transition:none!important}}
+</style>
+
 </head>
 <body>
 <!-- =====================================================
@@ -5247,6 +5316,18 @@ document.addEventListener("DOMContentLoaded",function(){
   </a>
 </div>
 </form>
+<div id="josOtpPanel" class="jos-otp-panel" hidden>
+  <div class="jos-otp-icon"><i class="fa-solid fa-envelope-circle-check"></i></div>
+  <h3>Email Verification</h3>
+  <p id="josOtpHint">আপনার Registered Email-এ পাঠানো ৬ সংখ্যার OTP লিখুন।</p>
+  <form id="josOtpForm" autocomplete="one-time-code">
+    <label for="josOtpInput">6-Digit OTP</label>
+    <input id="josOtpInput" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="••••••" required />
+    <button class="jos-login-submit" id="josOtpVerifyBtn" type="submit"><span>VERIFY &amp; CONTINUE</span><i class="fa-solid fa-arrow-right"></i></button>
+  </form>
+  <div class="jos-otp-actions"><button type="button" id="josOtpResendBtn">Resend OTP</button><button type="button" id="josOtpBackBtn">Back to Login</button></div>
+  <small>OTP-এর মেয়াদ ৫ মিনিট। কারও সঙ্গে OTP শেয়ার করবেন না।</small>
+</div>
 <div class="jos-auth-foot"><i class="fa-solid fa-circle-check"></i> Official Access Portal <span>•</span> Jana Online Service</div>
 </div>
 </div><div class="auth-card professional-auth-card" id="registerCard" aria-hidden="true">
@@ -6765,7 +6846,7 @@ document.addEventListener("DOMContentLoaded",function(){
 ============================================================ */
 
 const API_URL =
-"https://script.google.com/macros/s/AKfycbwKtCPxdQtttx7A6TEL6qE-7cWRqzR2ak50TfDS8IKFFH8WViYSLQ8FR8PiZzMRy6Ek/exec";
+"https://script.google.com/macros/s/AKfycbwG6Jh9naxcpDicg8Q-s4iGJMU4iZv7ScgeZGMPIpLpVcVOQi4LGymKHA6f6tGDA4Q/exec";
 
 
 /* ============================================================
@@ -6774,6 +6855,7 @@ const API_URL =
 
 let currentUser = null;
 let currentAdmin = null;
+let josPendingOtpChallenge = "";
 
 let allUsers = [];
 let allServices = [];
@@ -6965,6 +7047,14 @@ function bindEvents(){
       "submit",
       handleLogin
     );
+  $("josOtpForm")?.addEventListener("submit", handleJosOtpVerify);
+  $("josOtpResendBtn")?.addEventListener("click", handleJosOtpResend);
+  $("josOtpBackBtn")?.addEventListener("click", function(){
+    josPendingOtpChallenge = "";
+    $("josOtpPanel").hidden = true;
+    $("loginForm").hidden = false;
+    $("loginId").focus();
+  });
 
 
   $("registerForm")
@@ -7465,51 +7555,34 @@ function josStoreLoginSession(type, data){
 
 async function handleLogin(e){
   e.preventDefault();
-
   const loginType = $("loginType")?.value || "user";
   const loginId = $("loginId")?.value.trim() || "";
   const password = $("loginPassword")?.value || "";
-
-  if(!loginId || !password){
-    showToast("User ID / Admin ID এবং Password দিন।", "error");
-    return;
-  }
+  if(!loginId || !password){ showToast("User ID / Admin ID এবং Password দিন।", "error"); return; }
 
   const submitBtn = $("loginSubmitBtn");
   if(submitBtn) submitBtn.disabled = true;
   showLoader("Login হচ্ছে...");
-
   try{
     const result = await api("login", { loginType, loginId, password });
-
-    if(!result || !result.success){
-      showToast(result?.message || "Login failed. আবার চেষ্টা করুন।", "error");
-      return;
-    }
+    if(!result || !result.success){ showToast(result?.message || "Login failed. আবার চেষ্টা করুন।", "error"); return; }
 
     if(result.type === "admin" && result.admin){
-      currentAdmin = result.admin;
-      currentUser = null;
+      currentAdmin = result.admin; currentUser = null;
       josStoreLoginSession("admin", result.admin);
-      showAdminPage();
-      await loadAdminData();
-      return;
+      showAdminPage(); await loadAdminData(); return;
     }
 
-    if(result.type === "user" && result.user){
-      currentUser = result.user;
-      currentAdmin = null;
-      josStoreLoginSession("user", result.user);
-      const josLoginRecord = josEnsureCurrentLoginRecord(result.user, true);
-      if(josLoginRecord) josRefreshRealDeviceDetails(result.user, josLoginRecord.id).catch(err=>console.warn("JOS device details:",err));
-      showUserDashboard();
-      // Authentication is complete: do not keep the login spinner open
-      // while secondary dashboard data is loading.
-      hideLoader();
-      await loadUserServices();
+    if(result.type === "otp_required" && result.challengeId){
+      josPendingOtpChallenge = result.challengeId;
+      $("loginForm").hidden = true;
+      $("josOtpPanel").hidden = false;
+      $("josOtpHint").textContent = "OTP পাঠানো হয়েছে: " + (result.maskedEmail || "আপনার Registered Email") + " — Inbox / Spam folder দেখুন।";
+      $("josOtpInput").value = "";
+      $("josOtpInput").focus();
+      showToast("Email-এ OTP পাঠানো হয়েছে।", "success");
       return;
     }
-
     showToast("Login response সঠিক নয়। Apps Script deployment পরীক্ষা করুন।", "error");
   }catch(error){
     console.error("JOS login error:", error);
@@ -7518,6 +7591,51 @@ async function handleLogin(e){
     hideLoader();
     if(submitBtn) submitBtn.disabled = false;
   }
+}
+
+async function handleJosOtpVerify(e){
+  e.preventDefault();
+  const otp = $("josOtpInput")?.value.trim() || "";
+  if(!josPendingOtpChallenge){ showToast("OTP session পাওয়া যায়নি। আবার Login করুন।", "error"); return; }
+  if(!/^\d{6}$/.test(otp)){ showToast("৬ সংখ্যার OTP লিখুন।", "error"); return; }
+  const btn = $("josOtpVerifyBtn"); if(btn) btn.disabled = true;
+  showLoader("OTP যাচাই হচ্ছে...");
+  try{
+    const result = await api("verifyLoginOtp", {challengeId:josPendingOtpChallenge, otp});
+    if(!result?.success){
+      showToast(result?.message || "OTP Verification failed.", "error");
+      if(result?.expired){ josPendingOtpChallenge = ""; $("josOtpPanel").hidden = true; $("loginForm").hidden = false; }
+      return;
+    }
+    josPendingOtpChallenge = "";
+    $("josOtpPanel").hidden = true;
+    await finishJosUserLogin(result.user);
+  }catch(err){ console.error("JOS OTP verify error:",err); showToast("OTP যাচাই করা যায়নি। আবার চেষ্টা করুন।", "error"); }
+  finally{ hideLoader(); if(btn) btn.disabled = false; }
+}
+
+async function handleJosOtpResend(){
+  if(!josPendingOtpChallenge){ showToast("OTP session পাওয়া যায়নি। আবার Login করুন।", "error"); return; }
+  const btn = $("josOtpResendBtn"); if(btn) btn.disabled = true;
+  try{
+    const result = await api("resendLoginOtp", {challengeId:josPendingOtpChallenge});
+    if(!result?.success){ showToast(result?.message || "OTP পাঠানো যায়নি।", "error"); return; }
+    josPendingOtpChallenge = result.challengeId;
+    $("josOtpHint").textContent = "নতুন OTP পাঠানো হয়েছে: " + (result.maskedEmail || "Registered Email") + " — Inbox / Spam folder দেখুন।";
+    $("josOtpInput").value = "";
+    showToast("নতুন OTP পাঠানো হয়েছে।", "success");
+  }finally{ if(btn) btn.disabled = false; }
+}
+
+async function finishJosUserLogin(user){
+  if(!user){ showToast("User তথ্য পাওয়া যায়নি। আবার Login করুন।", "error"); return; }
+  currentUser = user; currentAdmin = null;
+  josStoreLoginSession("user", user);
+  const josLoginRecord = josEnsureCurrentLoginRecord(user, true);
+  if(josLoginRecord) josRefreshRealDeviceDetails(user, josLoginRecord.id).catch(err=>console.warn("JOS device details:",err));
+  showUserDashboard();
+  hideLoader();
+  await loadUserServices();
 }
 
 
@@ -9697,6 +9815,23 @@ function exportAdminUsers(format){
     @media screen{body{padding:20px;background:#eef3f6}.paper{background:white;max-width:1400px;margin:auto;padding:22px;box-shadow:0 8px 30px #0001}}
     </style>
 <style id="jos-professional-app-v3">
+/* JOS EMAIL OTP + office-grade login finish */
+#landing .jos-otp-panel{padding:22px;border:1px solid #d8ecec;border-radius:18px;background:linear-gradient(145deg,#f2fbff,#f1fffb);text-align:center;box-shadow:0 12px 30px rgba(8,127,140,.08)}
+#landing .jos-otp-panel[hidden]{display:none!important}
+#landing .jos-otp-icon{width:56px;height:56px;margin:0 auto 12px;display:grid;place-items:center;border-radius:18px;background:linear-gradient(135deg,#087f8c,#20b9a9);color:#fff;font-size:23px;box-shadow:0 8px 18px rgba(8,127,140,.2)}
+#landing .jos-otp-panel h3{margin:0 0 7px;color:#173d45;font-size:21px;font-weight:850}
+#landing .jos-otp-panel p{margin:0 0 18px;color:#607b82;font-size:12px;line-height:1.7;overflow-wrap:anywhere}
+#landing .jos-otp-panel label{display:block;text-align:left;margin:0 0 7px;color:#34555b;font-size:12px;font-weight:800}
+#landing #josOtpInput{width:100%;height:56px;box-sizing:border-box;border:1px solid #cfe3e7;border-radius:13px;background:#fff;text-align:center;font-size:25px;font-weight:850;letter-spacing:10px;color:#087f8c;outline:none;margin-bottom:14px}
+#landing #josOtpInput:focus{border-color:#10a99e;box-shadow:0 0 0 4px rgba(16,169,158,.12)}
+#landing .jos-otp-actions{display:flex;justify-content:space-between;gap:12px;margin:13px 0}
+#landing .jos-otp-actions button{border:0;background:transparent;color:#087f8c;font-size:11px;font-weight:800;cursor:pointer;padding:8px}
+#landing .jos-otp-panel small{display:block;color:#84999d;font-size:10px;line-height:1.6}
+#userDashboard .user-banner{background:linear-gradient(115deg,#073f58 0%,#087f8c 48%,#15aa91 100%)!important}
+#userDashboard #welcomeOffice{display:inline-flex;align-items:center;gap:7px;margin-top:7px;padding:8px 12px;border:1px solid rgba(255,255,255,.24);border-radius:12px;background:rgba(255,255,255,.12);color:#fff!important;font-size:12px;font-weight:700;backdrop-filter:blur(8px)}
+#userDashboard .dashboard-container{position:relative}
+@media(max-width:520px){#landing .jos-otp-panel{padding:18px 15px}#landing #josOtpInput{height:52px;font-size:23px}}
+
 /* JOS v3 — visual layer only. Existing forms, IDs, API and Google Sheets workflow are retained. */
 #adminPage{display:none!important}
 #adminLoginBtn{display:none!important}
@@ -13822,6 +13957,67 @@ button,input,select,textarea{max-width:100%;min-width:0}
 @media(prefers-reduced-motion:reduce){#profileModal *,#userDashboard *{scroll-behavior:auto!important}}
 </style>
 
+
+<style id="jos-email-otp-live-css-fix">
+/* FIX: OTP styles must live in the main page stylesheet, not inside the PDF export template. */
+#landing #loginCard .jos-auth-body #josOtpPanel{
+  display:block; width:100%!important; max-width:470px!important; box-sizing:border-box!important;
+  margin:0 auto!important; padding:clamp(22px,3vw,34px)!important;
+  border:1px solid #d7e9eb!important; border-radius:22px!important;
+  background:linear-gradient(145deg,#f5fbff 0%,#effbf8 52%,#ffffff 100%)!important;
+  box-shadow:0 18px 42px rgba(7,93,105,.12),inset 0 1px 0 rgba(255,255,255,.95)!important;
+  text-align:center!important; position:relative; overflow:hidden;
+  animation:josOtpCardIn .32s ease both;
+}
+#landing #loginCard .jos-auth-body #josOtpPanel[hidden]{display:none!important}
+#landing #loginCard .jos-auth-body #josOtpPanel:before{
+  content:"";position:absolute;width:170px;height:170px;right:-90px;top:-95px;border-radius:50%;
+  background:radial-gradient(circle,rgba(28,184,169,.16),rgba(28,184,169,0) 70%);pointer-events:none;
+}
+#landing #loginCard .jos-otp-icon{
+  width:68px!important;height:68px!important;margin:0 auto 17px!important;display:grid!important;place-items:center!important;
+  border-radius:21px!important;background:linear-gradient(135deg,#087f8c,#12b7a7 58%,#45c6a5)!important;
+  color:#fff!important;font-size:27px!important;box-shadow:0 12px 25px rgba(8,127,140,.23)!important;
+}
+#landing #loginCard #josOtpPanel h3{margin:0 0 9px!important;color:#153e48!important;font-size:clamp(22px,3vw,27px)!important;font-weight:900!important;letter-spacing:-.55px!important;}
+#landing #loginCard #josOtpPanel p{margin:0 auto 23px!important;max-width:390px;color:#617b83!important;font-size:13px!important;line-height:1.8!important;overflow-wrap:anywhere!important;}
+#landing #loginCard #josOtpForm{display:block!important;width:100%!important;margin:0!important;padding:0!important;}
+#landing #loginCard #josOtpForm label{display:block!important;margin:0 0 9px!important;text-align:left!important;color:#294d55!important;font-size:12px!important;font-weight:850!important;letter-spacing:.35px!important;}
+#landing #loginCard #josOtpInput{
+  display:block!important;width:100%!important;height:66px!important;min-height:66px!important;box-sizing:border-box!important;
+  margin:0 0 17px!important;padding:0 14px!important;border:1.5px solid #c9e1e5!important;border-radius:16px!important;
+  outline:none!important;background:rgba(255,255,255,.96)!important;color:#087f8c!important;
+  text-align:center!important;font-family:inherit!important;font-size:30px!important;font-weight:900!important;
+  letter-spacing:12px!important;line-height:normal!important;box-shadow:inset 0 2px 5px rgba(20,75,85,.035)!important;
+  appearance:none!important;-webkit-appearance:none!important;
+}
+#landing #loginCard #josOtpInput::placeholder{color:#b5c9cd!important;opacity:1!important;letter-spacing:8px!important;}
+#landing #loginCard #josOtpInput:focus{border-color:#0ca99e!important;background:#fff!important;box-shadow:0 0 0 4px rgba(12,169,158,.13),0 8px 20px rgba(12,169,158,.07)!important;}
+#landing #loginCard #josOtpVerifyBtn{display:flex!important;width:100%!important;min-height:58px!important;height:auto!important;align-items:center!important;justify-content:center!important;gap:12px!important;margin:0!important;padding:14px 18px!important;border:0!important;border-radius:15px!important;background:linear-gradient(105deg,#075f70 0%,#087f8c 48%,#13b5a4 100%)!important;color:#fff!important;font-size:13px!important;font-weight:900!important;letter-spacing:.75px!important;box-shadow:0 12px 24px rgba(8,127,140,.22)!important;cursor:pointer!important;transition:transform .2s,box-shadow .2s,filter .2s!important;}
+#landing #loginCard #josOtpVerifyBtn:hover{transform:translateY(-2px)!important;filter:saturate(1.1)!important;box-shadow:0 16px 28px rgba(8,127,140,.27)!important;}
+#landing #loginCard #josOtpVerifyBtn:disabled,#landing #loginCard #josOtpResendBtn:disabled{opacity:.55!important;cursor:not-allowed!important;transform:none!important;}
+#landing #loginCard .jos-otp-actions{display:flex!important;align-items:center!important;justify-content:space-between!important;flex-wrap:wrap!important;gap:9px!important;margin:16px 0 13px!important;}
+#landing #loginCard .jos-otp-actions button{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:38px!important;padding:8px 12px!important;border:1px solid #d7e9e8!important;border-radius:11px!important;background:#fff!important;color:#087f83!important;font-family:inherit!important;font-size:11px!important;font-weight:850!important;cursor:pointer!important;transition:background .2s,border-color .2s,transform .2s!important;}
+#landing #loginCard .jos-otp-actions button:hover{background:#eaf8f5!important;border-color:#9bd8cf!important;transform:translateY(-1px)!important;}
+#landing #loginCard #josOtpPanel small{display:block!important;margin-top:4px!important;color:#81979b!important;font-size:10px!important;line-height:1.7!important;}
+/* Avoid showing the login heading above the OTP card after the password step. */
+#landing #loginCard .jos-auth-body:has(#josOtpPanel:not([hidden])) .jos-login-intro{display:none!important;}
+@keyframes josOtpCardIn{from{opacity:0;transform:translateY(10px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:899px){
+  #landing #loginCard.simple-login-card{grid-template-columns:minmax(0,1fr)!important;min-height:0!important;}
+  #landing #loginCard .jos-auth-hero{min-height:220px!important;height:auto!important;padding:30px 26px 48px!important;}
+  #landing #loginCard .jos-auth-body{padding:clamp(22px,6vw,34px)!important;}
+  #landing #loginCard .jos-auth-body #josOtpPanel{max-width:520px!important;}
+}
+@media(max-width:520px){
+  #landing #loginCard .jos-auth-body #josOtpPanel{padding:22px 17px!important;border-radius:19px!important;}
+  #landing #loginCard .jos-otp-icon{width:60px!important;height:60px!important;border-radius:18px!important;font-size:24px!important;}
+  #landing #loginCard #josOtpInput{height:60px!important;min-height:60px!important;font-size:27px!important;letter-spacing:10px!important;}
+  #landing #loginCard .jos-otp-actions{justify-content:center!important;}
+  #landing #loginCard .jos-otp-actions button{flex:1 1 120px!important;}
+}
+@media(prefers-reduced-motion:reduce){#landing #loginCard #josOtpPanel{animation:none!important}#landing #loginCard #josOtpVerifyBtn,#landing #loginCard .jos-otp-actions button{transition:none!important}}
+</style>
 </head><body>
 <div class="toolbar"><button onclick="window.print()">🖨 Print</button><button class="pdf" id="josPdfBtn" onclick="downloadJOSPDF()">⬇ Download PDF</button><button class="close" onclick="window.close()">✕ Close</button></div>
 <main class="sheet"><div class="frame"></div><div class="top-band"></div>
